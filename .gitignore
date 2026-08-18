@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# 벤치마크 산출물: 참고용 1회 실행만 커밋하고 이후 실행 결과는 제외
+results/*
+!results/20260817-121956/
+charts/*.png

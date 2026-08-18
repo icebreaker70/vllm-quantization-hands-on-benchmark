@@ -1,0 +1,33 @@
+[12:21:24] 주입 환경변수: {'VLLM_USE_FLASHINFER_SAMPLER': '0', 'HF_XET_HIGH_PERFORMANCE': '1'}
+[12:21:25] $ nvidia-smi > /opt/bench/logs/nvidia-smi.txt 2>&1
+[12:21:28] $ /opt/vllm-venv/bin/pip install --upgrade pip wheel
+[12:21:30] $ /opt/vllm-venv/bin/pip install vllm==0.27.1 pandas datasets ninja
+[12:24:56] 환경: Ubuntu 24.04.4 LTS / Python 3.12.3 / 595.91.07, NVIDIA L4
+[12:24:56] vLLM 버전: 0.27.1
+[12:24:56] CLI 탐지: serve_ok=True, --disable-log-requests=False, `vllm bench serve`=True
+[12:24:56] $ wget -q -O /opt/bench/ShareGPT_V3_unfiltered_cleaned_split.json https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/resolve/main/ShareGPT_V3_unfiltered_cleaned_split.json
+[12:25:15] 데이터셋 준비 완료: 673 MB
+[12:25:17] 서버 기동: /opt/vllm-venv/bin/vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000
+[12:29:17] 서버 healthy
+[12:29:17] 엔진 메타: {"model_id": "Qwen/Qwen2.5-7B-Instruct", "model_weights": "Model loading took 14.29 GiB and 133.873793 seconds", "gpu_kv_cache": "69,376 tokens", "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 2.12x", "init_engine": "init engine (profile, create kv cache, warmup model) took 58.44 s (compilation: 22.27 s)", "disk_bytes": 30485578720, "disk_gib": 28.39, "serve_args": ""}
+[12:29:18] 벤치 실행: Qwen/Qwen2.5-7B-Instruct / concurrency=1 / prompts=10
+[12:32:12] 벤치 실행: Qwen/Qwen2.5-7B-Instruct / concurrency=10 / prompts=10
+[12:33:22] 벤치 실행: Qwen/Qwen2.5-7B-Instruct / concurrency=100 / prompts=100
+[12:34:35] 벤치 실행: Qwen/Qwen2.5-7B-Instruct / concurrency=300 / prompts=300
+[12:36:10] GPU 메모리 반환 확인 (0 MiB)
+[12:36:13] 서버 기동: /opt/vllm-venv/bin/vllm serve Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 --port 8000
+[12:38:23] 서버 healthy
+[12:38:23] 엔진 메타: {"model_id": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4", "model_weights": "Model loading took 5.27 GiB and 58.140115 seconds", "gpu_kv_cache": "255,488 tokens", "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 7.80x", "init_engine": "init engine (profile, create kv cache, warmup model) took 37.99 s (compilation: 18.46 s)", "disk_bytes": 11173893157, "disk_gib": 10.41, "serve_args": ""}
+[12:38:23] 벤치 실행: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 / concurrency=1 / prompts=10
+[12:39:32] 벤치 실행: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 / concurrency=10 / prompts=10
+[12:40:11] 벤치 실행: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 / concurrency=100 / prompts=100
+[12:40:55] 벤치 실행: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4 / concurrency=300 / prompts=300
+[12:42:06] GPU 메모리 반환 확인 (0 MiB)
+[12:42:08] 서버 기동: /opt/vllm-venv/bin/vllm serve RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic --port 8000
+[12:44:48] 서버 healthy
+[12:44:48] 엔진 메타: {"model_id": "RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic", "model_weights": "Model loading took 8.18 GiB and 78.362052 seconds", "gpu_kv_cache": "199,584 tokens", "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 6.09x", "init_engine": "init engine (profile, create kv cache, warmup model) took 46.07 s (compilation: 26.72 s)", "disk_bytes": 17449431600, "disk_gib": 16.25, "serve_args": ""}
+[12:44:49] 벤치 실행: RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic / concurrency=1 / prompts=10
+[12:46:39] 벤치 실행: RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic / concurrency=10 / prompts=10
+[12:47:30] 벤치 실행: RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic / concurrency=100 / prompts=100
+[12:48:23] 벤치 실행: RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic / concurrency=300 / prompts=300
+[12:49:35] GPU 메모리 반환 확인 (0 MiB)

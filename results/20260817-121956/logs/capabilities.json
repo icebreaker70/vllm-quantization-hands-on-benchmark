@@ -1,0 +1,18 @@
+{
+  "vllm_bin": "/opt/vllm-venv/bin/vllm",
+  "os": "Ubuntu 24.04.4 LTS",
+  "python": "Python 3.12.3",
+  "nvidia_driver": "595.91.07, NVIDIA L4",
+  "version": "0.27.1",
+  "serve_ok": true,
+  "supports_disable_log_requests": false,
+  "bench_cli": true,
+  "bench_probe": {
+    "module_rc": 0,
+    "module_err": "",
+    "help_rc": 0
+  },
+  "has_ninja": true,
+  "has_nvcc": true,
+  "has_g++": true
+}

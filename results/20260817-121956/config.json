@@ -1,0 +1,41 @@
+{
+  "run_id": "20260817-121956",
+  "s3_uri": "s3://YOUR-BUCKET*****-llm-bench/llm-quant-bench/20260817-121956",
+  "models": [
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic"
+  ],
+  "load_points": [
+    [
+      1,
+      10
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      100,
+      100
+    ],
+    [
+      300,
+      300
+    ]
+  ],
+  "vllm_version": "0.27.1",
+  "dataset_url": "https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/resolve/main/ShareGPT_V3_unfiltered_cleaned_split.json",
+  "extra_serve_args": "",
+  "serve_fallbacks": [
+    "--max-model-len 8192 --gpu-memory-utilization 0.92",
+    "--max-model-len 4096 --gpu-memory-utilization 0.95 --enforce-eager"
+  ],
+  "env": {
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "HF_XET_HIGH_PERFORMANCE": "1"
+  },
+  "max_runtime_min": 180,
+  "hf_token_ssm_param": null,
+  "shutdown_on_finish": true
+}

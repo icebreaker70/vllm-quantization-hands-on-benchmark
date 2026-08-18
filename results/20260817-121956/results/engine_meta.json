@@ -1,0 +1,32 @@
+[
+  {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_weights": "Model loading took 14.29 GiB and 133.873793 seconds",
+    "gpu_kv_cache": "69,376 tokens",
+    "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 2.12x",
+    "init_engine": "init engine (profile, create kv cache, warmup model) took 58.44 s (compilation: 22.27 s)",
+    "disk_bytes": 30485578720,
+    "disk_gib": 28.39,
+    "serve_args": ""
+  },
+  {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "model_weights": "Model loading took 5.27 GiB and 58.140115 seconds",
+    "gpu_kv_cache": "255,488 tokens",
+    "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 7.80x",
+    "init_engine": "init engine (profile, create kv cache, warmup model) took 37.99 s (compilation: 18.46 s)",
+    "disk_bytes": 11173893157,
+    "disk_gib": 10.41,
+    "serve_args": ""
+  },
+  {
+    "model_id": "RedHatAI/Qwen2.5-7B-Instruct-FP8-dynamic",
+    "model_weights": "Model loading took 8.18 GiB and 78.362052 seconds",
+    "gpu_kv_cache": "199,584 tokens",
+    "max_concurrency_note": "Maximum concurrency for 32,768 tokens per request: 6.09x",
+    "init_engine": "init engine (profile, create kv cache, warmup model) took 46.07 s (compilation: 26.72 s)",
+    "disk_bytes": 17449431600,
+    "disk_gib": 16.25,
+    "serve_args": ""
+  }
+]

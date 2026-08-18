@@ -1,0 +1,709 @@
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345] 
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345]        █     █     █▄   ▄█
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.27.1
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:345] 
+(APIServer pid=9909) INFO 08-17 12:36:22 [api_utils.py:273] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', 'model': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4'}
+(APIServer pid=9909) INFO 08-17 12:36:23 [model.py:645] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=9909) INFO 08-17 12:36:23 [model.py:1883] Using max model len 32768
+(APIServer pid=9909) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=9909) Parse safetensors files:   0%|          | 0/2 [00:00<?, ?it/s]Parse safetensors files:  50%|█████     | 1/2 [00:01<00:01,  1.26s/it]Parse safetensors files: 100%|██████████| 2/2 [00:01<00:00,  1.55it/s]
+(APIServer pid=9909) INFO 08-17 12:36:26 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(EngineCore pid=9966) INFO 08-17 12:36:39 [core.py:121] Initializing a V1 LLM engine (v0.27.1) with config: model='Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', speculative_config=None, tokenizer='Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_gptq, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, enable_bf16x3_router_gemm=False, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=9966) INFO 08-17 12:36:39 [parallel_state.py:1640] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://100.64.19.58:58679 backend=nccl
+(EngineCore pid=9966) INFO 08-17 12:36:39 [parallel_state.py:1977] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=9966) INFO 08-17 12:36:39 [gpu_worker.py:385] Using V2 Model Runner
+(EngineCore pid=9966) INFO 08-17 12:36:40 [model_runner.py:308] Loading model from scratch...
+(EngineCore pid=9966) INFO 08-17 12:36:40 [auto_gptq.py:357] Using MarlinLinearKernel for AutoGPTQLinearMethod
+(EngineCore pid=9966) INFO 08-17 12:36:45 [cuda.py:482] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=9966) INFO 08-17 12:36:45 [flash_attn.py:789] Using FlashAttention version 2
+(EngineCore pid=9966) Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=9966) INFO 08-17 12:37:36 [weight_utils.py:530] Time spent downloading weights for Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4: 49.772448 seconds
+(EngineCore pid=9966) INFO 08-17 12:37:36 [weight_utils.py:867] Filesystem type for checkpoints: EXT4. Checkpoint size: 5.19 GiB. Available RAM: 26.69 GiB.
+(EngineCore pid=9966) INFO 08-17 12:37:36 [weight_utils.py:890] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=9966) Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=9966) Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  2.35it/s]
+(EngineCore pid=9966) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  3.86it/s]
+(EngineCore pid=9966) Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  3.52it/s]
+(EngineCore pid=9966) 
+(EngineCore pid=9966) INFO 08-17 12:37:37 [default_loader.py:430] Loading weights took 0.57 seconds
+(EngineCore pid=9966) INFO 08-17 12:37:37 [model_runner.py:329] Model loading took 5.27 GiB and 58.140115 seconds
+(EngineCore pid=9966) INFO 08-17 12:37:37 [topk_topp_sampler.py:46] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=9966) INFO 08-17 12:37:45 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/f5c0d43dc2/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=9966) INFO 08-17 12:37:45 [backends.py:1155] Dynamo bytecode transform time: 6.30 s
+(EngineCore pid=9966) INFO 08-17 12:37:52 [backends.py:393] Compiling a graph for compile range (1, 2048) takes 7.32 s
+(EngineCore pid=9966) INFO 08-17 12:37:57 [backends.py:920] collected artifacts: 29 entries, 3 artifacts, 4543068 bytes total
+(EngineCore pid=9966) INFO 08-17 12:37:57 [decorators.py:708] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/09eca402d1aaaa77ead6dabe25385b5bee094facf2ff6f040b1ad34096c4e831/rank_0_0/model
+(EngineCore pid=9966) INFO 08-17 12:37:57 [monitor.py:53] torch.compile took 18.46 s in total
+(EngineCore pid=9966) INFO 08-17 12:37:57 [monitor.py:81] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=9966) INFO 08-17 12:37:59 [gpu_worker.py:563] Available KV cache memory: 13.64 GiB
+(EngineCore pid=9966) INFO 08-17 12:37:59 [kv_cache_utils.py:2235] GPU KV cache size: 255,488 tokens
+(EngineCore pid=9966) INFO 08-17 12:37:59 [kv_cache_utils.py:2236] Maximum concurrency for 32,768 tokens per request: 7.80x
+(EngineCore pid=9966) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:11,  4.41it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:10,  4.86it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:09,  5.07it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:09,  5.20it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:08,  5.41it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:08,  5.55it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:07,  5.66it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:07,  5.76it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:07,  5.95it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:06,  6.05it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:06,  6.15it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:02<00:06,  6.25it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:05,  6.49it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:05,  6.68it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:05,  6.85it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  7.00it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:04,  7.27it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:02<00:03,  8.56it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:03<00:03,  9.41it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:02, 10.07it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:03<00:02, 10.80it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:03<00:02, 11.50it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:03<00:01, 12.16it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:03<00:01, 12.70it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:04<00:01, 13.53it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:04<00:01, 14.27it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:04<00:00, 14.94it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:04<00:00, 15.60it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:04<00:00, 16.65it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:04<00:00, 18.58it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:04<00:00, 20.07it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:04<00:00, 21.12it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 10.36it/s]
+(EngineCore pid=9966) Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:02, 12.59it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:02, 12.55it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:02, 12.76it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:02, 13.03it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:01, 13.88it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:01, 14.53it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:00<00:01, 15.16it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:01<00:01, 15.79it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:01<00:00, 17.38it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:01<00:00, 18.63it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:01<00:00, 20.45it/s]Capturing CUDA graphs (FULL):  83%|████████▎ | 29/35 [00:01<00:00, 23.96it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:01<00:00, 23.04it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 18.75it/s]
+(EngineCore pid=9966) INFO 08-17 12:38:06 [model_runner.py:791] Graph capturing finished in 7 secs, took 0.53 GiB
+(EngineCore pid=9966) INFO 08-17 12:38:06 [gpu_worker.py:789] Free memory on device (21.85/22.04 GiB) on startup. Desired GPU memory utilization is (0.92, 20.27 GiB). Actual usage is 5.59 GiB for consumed memory (weights + non-torch), 1.04 GiB for peak activation, and 0.53 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13923014104` (12.97 GiB) to fit into requested memory, or `--kv-cache-memory=15612490240` (14.54 GiB) to fully utilize gpu memory. Current kv cache memory in use is 13.64 GiB.
+(EngineCore pid=9966) INFO 08-17 12:38:15 [jit_monitor.py:79] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=9966) INFO 08-17 12:38:15 [core.py:348] init engine (profile, create kv cache, warmup model) took 37.99 s (compilation: 18.46 s)
+(EngineCore pid=9966) INFO 08-17 12:38:17 [kernel.py:306] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+(APIServer pid=9909) INFO 08-17 12:38:17 [api_server.py:678] Supported tasks: ['generate']
+(APIServer pid=9909) INFO 08-17 12:38:20 [hf.py:540] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=9909) WARNING 08-17 12:38:21 [model.py:1637] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=9909) INFO 08-17 12:38:22 [api_server.py:682] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:37] Available routes are:
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /docs, Methods: GET, HEAD
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:99] API server: waiting for HTTP server to start
+(APIServer pid=9909) INFO:     Started server process [9909]
+(APIServer pid=9909) INFO:     Waiting for application startup.
+(APIServer pid=9909) INFO:     Application startup complete.
+(APIServer pid=9909) INFO 08-17 12:38:22 [launcher.py:105] API server: HTTP server started
+(APIServer pid=9909) INFO:     127.0.0.1:37012 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:38:42 [loggers.py:310] Engine 000: Avg prompt throughput: 3.6 tokens/s, Avg generation throughput: 20.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO 08-17 12:38:52 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 52.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:39:02 [loggers.py:310] Engine 000: Avg prompt throughput: 3.5 tokens/s, Avg generation throughput: 52.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:39:12 [loggers.py:310] Engine 000: Avg prompt throughput: 35.6 tokens/s, Avg generation throughput: 52.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:39:22 [loggers.py:310] Engine 000: Avg prompt throughput: 94.7 tokens/s, Avg generation throughput: 51.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:33968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:39:32 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 36.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO 08-17 12:39:42 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=9909) INFO:     127.0.0.1:52926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52926 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52926 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52930 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52940 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52962 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52972 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52996 - "POST /v1/completions HTTP/1.1" 200 OK
+(EngineCore pid=9966) WARNING 08-17 12:39:53 [jit_monitor.py:135] Triton kernel JIT compilation during inference: _topk_topp_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=9909) INFO 08-17 12:40:02 [loggers.py:310] Engine 000: Avg prompt throughput: 9.4 tokens/s, Avg generation throughput: 208.5 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 46.6%
+(APIServer pid=9909) INFO:     127.0.0.1:52968 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:52962 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:40:12 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 57.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 46.6%
+(APIServer pid=9909) INFO 08-17 12:40:22 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 46.6%
+(APIServer pid=9909) INFO:     127.0.0.1:56580 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56580 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56582 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56588 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56602 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56620 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56636 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56640 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56648 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56658 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56674 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56682 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56692 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56700 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56718 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56732 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56748 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56758 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56760 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56774 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56790 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56794 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56800 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56806 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56812 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56828 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56834 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56848 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56858 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56866 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56878 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56898 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56914 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56930 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56932 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56942 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56944 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56948 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56960 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56974 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56996 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:56998 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57014 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57030 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57060 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57070 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57076 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57104 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57120 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57124 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57126 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57142 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57154 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57170 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57174 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57184 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57196 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57212 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57228 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57230 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57244 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57258 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57264 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57284 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57294 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57308 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57310 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57322 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57324 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57328 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57332 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57344 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57354 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57366 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57378 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57394 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57400 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57416 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57422 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57438 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57446 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57456 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57462 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57468 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57482 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57484 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57492 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57522 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:40:32 [loggers.py:310] Engine 000: Avg prompt throughput: 1998.7 tokens/s, Avg generation throughput: 50.5 tokens/s, Running: 96 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.1%, Prefix cache hit rate: 9.8%
+(APIServer pid=9909) INFO 08-17 12:40:42 [loggers.py:310] Engine 000: Avg prompt throughput: 199.2 tokens/s, Avg generation throughput: 1612.4 tokens/s, Running: 28 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.7%, Prefix cache hit rate: 9.8%
+(APIServer pid=9909) INFO:     127.0.0.1:57394 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:57050 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:40:52 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 521.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 9.8%
+(APIServer pid=9909) INFO 08-17 12:41:02 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 9.8%
+(APIServer pid=9909) INFO:     127.0.0.1:39914 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39914 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39914 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39926 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39936 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39964 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39966 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39980 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:39998 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40020 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40038 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40048 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40064 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40072 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40146 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40158 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40168 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40184 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40196 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40210 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40246 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40274 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40290 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40300 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40306 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40318 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40334 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40344 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40348 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40358 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40364 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40378 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40384 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40402 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40414 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40418 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40428 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40442 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40454 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40462 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40490 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40496 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40512 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40516 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40530 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40546 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40552 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40562 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40564 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40594 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40606 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40620 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40626 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40638 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40648 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40654 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40660 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40680 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40686 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40698 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40710 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40718 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40726 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40732 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40752 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40758 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40768 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40776 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40792 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40798 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40810 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40814 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40818 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40832 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40838 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40846 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40862 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40866 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40878 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40882 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40886 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40902 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40904 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40908 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40914 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40930 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40940 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40952 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40968 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40984 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:40992 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41008 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41016 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41024 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41044 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41054 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41072 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41076 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41094 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41110 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41122 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41132 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41146 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41150 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41160 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41170 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41174 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41182 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41190 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41200 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41206 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41210 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41216 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41220 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41232 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41236 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41244 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41254 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41264 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41276 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41288 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41296 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41300 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41322 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41330 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41336 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41340 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41352 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41354 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41360 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41376 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41394 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41402 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41404 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41410 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41424 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41432 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41438 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41454 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41460 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41476 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41484 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41488 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41494 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41500 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41516 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41526 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41532 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41560 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41570 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41580 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41588 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41598 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41618 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41630 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41634 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41646 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41656 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41666 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41676 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41686 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41700 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41704 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41714 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41718 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41724 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41740 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41744 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41746 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41758 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41774 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41786 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41790 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41792 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41802 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41806 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41810 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41826 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41838 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41848 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41860 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41864 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41868 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41884 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41888 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41904 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41906 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41912 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41920 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41934 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41942 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41950 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41956 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41972 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41980 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41986 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41990 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42006 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42022 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42030 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42040 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42042 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42056 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42060 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42072 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42080 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42084 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42094 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42100 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42114 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42120 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42128 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42136 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42140 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42154 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42156 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42162 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42166 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42176 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42188 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42198 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42214 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42226 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42236 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42240 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42242 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42248 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42262 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42264 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42268 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42272 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42274 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42282 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42286 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42290 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42294 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42306 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42312 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42322 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42336 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42350 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42362 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42364 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42368 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42374 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42388 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42400 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42406 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42410 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42418 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42426 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42442 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42458 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42470 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42486 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42500 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42506 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42518 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42526 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42542 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42548 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42550 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42564 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42566 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42578 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42594 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42598 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42600 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42614 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:42628 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO 08-17 12:41:12 [loggers.py:310] Engine 000: Avg prompt throughput: 236.0 tokens/s, Avg generation throughput: 24.1 tokens/s, Running: 118 reqs, Waiting: 165 reqs, GPU KV cache usage: 10.7%, Prefix cache hit rate: 46.6%
+(APIServer pid=9909) INFO 08-17 12:41:22 [loggers.py:310] Engine 000: Avg prompt throughput: 3178.6 tokens/s, Avg generation throughput: 303.3 tokens/s, Running: 243 reqs, Waiting: 27 reqs, GPU KV cache usage: 20.2%, Prefix cache hit rate: 29.4%
+(APIServer pid=9909) INFO 08-17 12:41:32 [loggers.py:310] Engine 000: Avg prompt throughput: 691.5 tokens/s, Avg generation throughput: 1984.3 tokens/s, Running: 175 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.4%, Prefix cache hit rate: 27.9%
+(APIServer pid=9909) INFO 08-17 12:41:42 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 2163.4 tokens/s, Running: 112 reqs, Waiting: 0 reqs, GPU KV cache usage: 18.6%, Prefix cache hit rate: 27.9%
+(APIServer pid=9909) INFO 08-17 12:41:52 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1651.0 tokens/s, Running: 31 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.0%, Prefix cache hit rate: 27.9%
+(APIServer pid=9909) INFO:     127.0.0.1:40454 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=9909) INFO:     127.0.0.1:41432 - "GET /metrics HTTP/1.1" 200 OK
+(EngineCore pid=9966) INFO 08-17 12:42:01 [core.py:1332] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=9909) INFO 08-17 12:42:01 [launcher.py:112] [shutdown] API server: shutdown triggered
+(APIServer pid=9909) INFO 08-17 12:42:01 [launcher.py:128] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=9966) INFO 08-17 12:42:01 [core.py:1468] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=9966) INFO 08-17 12:42:01 [core.py:1499] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=9966) INFO 08-17 12:42:01 [core.py:1345] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=9909) INFO 08-17 12:42:01 [core_client.py:686] [shutdown] MPClient: start timeout=0s
+(APIServer pid=9909) INFO 08-17 12:42:01 [core_client.py:688] [shutdown] MPClient: stopping engine manager
+(APIServer pid=9909) INFO 08-17 12:42:01 [utils.py:612] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=9909) WARNING 08-17 12:42:01 [utils.py:632] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=9909) WARNING 08-17 12:42:01 [utils.py:637] [shutdown] Process manager: force killing remaining process EngineCore pid 9966
+(APIServer pid=9909) INFO 08-17 12:42:01 [core_client.py:690] [shutdown] MPClient: engine manager stopped
+(APIServer pid=9909) INFO 08-17 12:42:01 [core_client.py:691] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=9909) INFO 08-17 12:42:01 [core_client.py:693] [shutdown] MPClient: complete
+(APIServer pid=9909) INFO 08-17 12:42:01 [launcher.py:137] [shutdown] API server: engine client stopped
+(APIServer pid=9909) INFO 08-17 12:42:01 [launcher.py:140] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=9909) ERROR:    Traceback (most recent call last):
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/launcher.py", line 149, in serve_http
+(APIServer pid=9909)     await server_task
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 81, in serve
+(APIServer pid=9909)     await self._serve(sockets)
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 98, in _serve
+(APIServer pid=9909)     await self.main_loop()
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 239, in main_loop
+(APIServer pid=9909)     await asyncio.sleep(0.1)
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/tasks.py", line 665, in sleep
+(APIServer pid=9909)     return await future
+(APIServer pid=9909)            ^^^^^^^^^^^^
+(APIServer pid=9909) asyncio.exceptions.CancelledError
+(APIServer pid=9909) 
+(APIServer pid=9909) During handling of the above exception, another exception occurred:
+(APIServer pid=9909) 
+(APIServer pid=9909) Traceback (most recent call last):
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=9909)     return runner.run(main)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=9909)     return self._loop.run_until_complete(task)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1512, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1505, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1379, in uvloop.loop.Loop.run_forever
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 557, in uvloop.loop.Loop._run
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 476, in uvloop.loop.Loop._on_idle
+(APIServer pid=9909)   File "uvloop/cbhandles.pyx", line 83, in uvloop.loop.Handle._run
+(APIServer pid=9909)   File "uvloop/cbhandles.pyx", line 63, in uvloop.loop.Handle._run
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=9909)     return await main
+(APIServer pid=9909)            ^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 764, in run_server
+(APIServer pid=9909)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 782, in run_server_worker
+(APIServer pid=9909)     shutdown_task = await build_and_serve(
+(APIServer pid=9909)                     ^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 684, in build_and_serve
+(APIServer pid=9909)     return await serve_http(
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/launcher.py", line 153, in serve_http
+(APIServer pid=9909)     process = find_process_using_port(port)
+(APIServer pid=9909)               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/utils/network_utils.py", line 233, in find_process_using_port
+(APIServer pid=9909)     for conn in psutil.net_connections():
+(APIServer pid=9909)                 ^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/__init__.py", line 2225, in net_connections
+(APIServer pid=9909)     return _psplatform.net_connections(kind)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 942, in net_connections
+(APIServer pid=9909)     return _net_connections.retrieve(kind)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 926, in retrieve
+(APIServer pid=9909)     for fd, family, type_, laddr, raddr, status, bound_pid in ls:
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 837, in process_inet
+(APIServer pid=9909)     for lineno, line in enumerate(f, 1):
+(APIServer pid=9909)   File "<frozen codecs>", line 319, in decode
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 759, in _interrupt_init
+(APIServer pid=9909)     raise KeyboardInterrupt("terminated")
+(APIServer pid=9909) KeyboardInterrupt: terminated
+(APIServer pid=9909) 
+(APIServer pid=9909) During handling of the above exception, another exception occurred:
+(APIServer pid=9909) 
+(APIServer pid=9909) Traceback (most recent call last):
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/starlette/routing.py", line 655, in lifespan
+(APIServer pid=9909)     await receive()
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+(APIServer pid=9909)     return await self.receive_queue.get()
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/queues.py", line 158, in get
+(APIServer pid=9909)     await getter
+(APIServer pid=9909) asyncio.exceptions.CancelledError
+(APIServer pid=9909) 
+(APIServer pid=9909) Traceback (most recent call last):
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/launcher.py", line 149, in serve_http
+(APIServer pid=9909)     await server_task
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 81, in serve
+(APIServer pid=9909)     await self._serve(sockets)
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 98, in _serve
+(APIServer pid=9909)     await self.main_loop()
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvicorn/server.py", line 239, in main_loop
+(APIServer pid=9909)     await asyncio.sleep(0.1)
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/tasks.py", line 665, in sleep
+(APIServer pid=9909)     return await future
+(APIServer pid=9909)            ^^^^^^^^^^^^
+(APIServer pid=9909) asyncio.exceptions.CancelledError
+(APIServer pid=9909) 
+(APIServer pid=9909) During handling of the above exception, another exception occurred:
+(APIServer pid=9909) 
+(APIServer pid=9909) Traceback (most recent call last):
+(APIServer pid=9909)   File "/opt/vllm-venv/bin/vllm", line 6, in <module>
+(APIServer pid=9909)     sys.exit(main())
+(APIServer pid=9909)              ^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 97, in main
+(APIServer pid=9909)     args.dispatch_function(args)
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 152, in cmd
+(APIServer pid=9909)     uvloop.run(run_server(args))
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvloop/__init__.py", line 96, in run
+(APIServer pid=9909)     return __asyncio.run(
+(APIServer pid=9909)            ^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+(APIServer pid=9909)     return runner.run(main)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+(APIServer pid=9909)     return self._loop.run_until_complete(task)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1512, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1505, in uvloop.loop.Loop.run_until_complete
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 1379, in uvloop.loop.Loop.run_forever
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 557, in uvloop.loop.Loop._run
+(APIServer pid=9909)   File "uvloop/loop.pyx", line 476, in uvloop.loop.Loop._on_idle
+(APIServer pid=9909)   File "uvloop/cbhandles.pyx", line 83, in uvloop.loop.Handle._run
+(APIServer pid=9909)   File "uvloop/cbhandles.pyx", line 63, in uvloop.loop.Handle._run
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+(APIServer pid=9909)     return await main
+(APIServer pid=9909)            ^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 764, in run_server
+(APIServer pid=9909)     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 782, in run_server_worker
+(APIServer pid=9909)     shutdown_task = await build_and_serve(
+(APIServer pid=9909)                     ^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 684, in build_and_serve
+(APIServer pid=9909)     return await serve_http(
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/launcher.py", line 153, in serve_http
+(APIServer pid=9909)     process = find_process_using_port(port)
+(APIServer pid=9909)               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/utils/network_utils.py", line 233, in find_process_using_port
+(APIServer pid=9909)     for conn in psutil.net_connections():
+(APIServer pid=9909)                 ^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/__init__.py", line 2225, in net_connections
+(APIServer pid=9909)     return _psplatform.net_connections(kind)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 942, in net_connections
+(APIServer pid=9909)     return _net_connections.retrieve(kind)
+(APIServer pid=9909)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 926, in retrieve
+(APIServer pid=9909)     for fd, family, type_, laddr, raddr, status, bound_pid in ls:
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/psutil/_pslinux.py", line 837, in process_inet
+(APIServer pid=9909)     for lineno, line in enumerate(f, 1):
+(APIServer pid=9909)   File "<frozen codecs>", line 319, in decode
+(APIServer pid=9909)   File "/opt/vllm-venv/lib/python3.12/site-packages/vllm/entrypoints/openai/api_server.py", line 759, in _interrupt_init
+(APIServer pid=9909)     raise KeyboardInterrupt("terminated")
+(APIServer pid=9909) KeyboardInterrupt: terminated
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
